@@ -63,8 +63,9 @@ API Communication	Fetch API
 Styling	CSS
 Development Environment	Visual Studio Code
 
-Project Structure
+##Project Structure
 
+```text
 Intelligent-Adaptive-Study-Planner/
 │
 ├── backend/
@@ -127,6 +128,7 @@ Intelligent-Adaptive-Study-Planner/
 ├── .gitignore
 ├── README.md
 └── RUN_LOCALLY.md
+```
 
 Installation and Setup
 
