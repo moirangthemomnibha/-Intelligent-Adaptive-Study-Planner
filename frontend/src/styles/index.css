@@ -1,0 +1,3303 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+  --pink-bg: #FFF5F7;
+  --pink-light: #F8DCE5;
+  --pink-medium: #D98FA5;
+  --pink-dark: #C87994;
+  --pink-soft: #FFF0F4;
+
+  --text-primary: #593B49;
+  --text-secondary: #75485A;
+  --text-muted: #A17D8C;
+
+  --white: #FFFFFF;
+  --border-color: #F8DCE5;
+
+  /* Global spacing */
+  --page-padding: 30px;
+  --card-padding: 28px;
+  --section-gap: 24px;
+  --form-gap: 20px;
+
+  /* Global dimensions */
+  --card-radius: 18px;
+  --input-radius: 9px;
+  --button-radius: 10px;
+
+  /* Shadows */
+  --card-shadow: 0 4px 18px #9d647512;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--pink-bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* =========================================
+   2. GLOBAL BUTTONS
+========================================= */
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--button-radius);
+  padding: 11px 16px;
+  background: var(--pink-medium);
+  color: white;
+  font-family: inherit;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  background: var(--pink-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   3. GLOBAL FORM ELEMENTS
+========================================= */
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+input,
+select {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #D9C3CB;
+  border-radius: var(--input-radius);
+  background: white;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--pink-medium);
+  box-shadow: 0 0 0 3px #F8DCE5;
+}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border: 1px solid #EBCBD5;
+  border-radius: var(--input-radius);
+  resize: vertical;
+}
+
+/* =========================================
+   4. MAIN APPLICATION LAYOUT
+========================================= */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  padding: 0;
+}
+
+/* =========================================
+   5. LEFT SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+
+  background: white;
+  border-right: 1px solid var(--border-color);
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 20px 13px;
+
+  transition: width 0.3s ease, min-width 0.3s ease;
+
+  overflow-x: hidden;
+  z-index: 100;
+}
+
+.sidebar.collapsed {
+  width: 76px;
+  min-width: 76px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding: 5px 7px 25px;
+}
+
+.sidebar-logo {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.sidebar-toggle {
+  min-width: 38px;
+  height: 38px;
+  padding: 8px;
+
+  background: var(--pink-light);
+  color: var(--text-secondary);
+
+  font-size: 19px;
+}
+
+.sidebar-toggle:hover {
+  background: #EFC4D2;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  width: 100%;
+  min-height: 47px;
+
+  padding: 11px 13px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  text-align: left;
+  white-space: nowrap;
+
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: var(--pink-light);
+  color: #A94F70;
+}
+
+.sidebar-icon {
+  min-width: 25px;
+  text-align: center;
+  font-size: 20px;
+}
+
+.sidebar-label {
+  font-size: 14px;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 17px 5px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Collapsed sidebar */
+
+.sidebar.collapsed .sidebar-logo,
+.sidebar.collapsed .sidebar-label {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-header {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sidebar.collapsed .sidebar-link {
+  justify-content: center;
+  padding: 11px 5px;
+}
+
+.sidebar.collapsed .sidebar-divider {
+  margin: 17px 0;
+}
+
+/* =========================================
+   6. MAIN CONTENT AREA
+========================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+
+  padding: var(--page-padding);
+
+  overflow-x: hidden;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: var(--section-gap);
+}
+
+.app-header h1 {
+  font-size: 23px;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.header-profile {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  background: var(--pink-light);
+  color: var(--text-secondary);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 19px;
+}
+
+/* =========================================
+   7. GLOBAL CARD DESIGN
+========================================= */
+
+.panel,
+.stat-card,
+.add-topic-panel,
+.syllabus-panel,
+.progress-panel {
+
+  background: var(--white);
+
+  padding: var(--card-padding);
+
+  border-radius: var(--card-radius);
+
+  box-shadow: var(--card-shadow);
+}
+
+.panel h3 {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 28px;
+  margin: 12px 0;
+  color: var(--pink-dark);
+}
+
+/* =========================================
+   8. DASHBOARD
+========================================= */
+
+.dashboard {
+  max-width: 1450px;
+  margin: auto;
+}
+
+.welcome-banner {
+  background: var(--pink-light);
+
+  padding: 25px;
+
+  border-radius: var(--card-radius);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 25px;
+  flex-wrap: wrap;
+
+  margin-bottom: var(--section-gap);
+}
+
+.welcome-banner h2 {
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.date-card,
+.goal-card {
+  background: white;
+  padding: 18px;
+  border-radius: 13px;
+}
+
+.goal-card {
+  min-width: 220px;
+}
+
+/* Dashboard statistics */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: var(--section-gap);
+
+  margin-bottom: var(--section-gap);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: var(--section-gap);
+}
+
+/* Dashboard schedule */
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 25px;
+
+  gap: 10px;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid var(--border-color);
+
+  font-size: 13px;
+  align-items: center;
+}
+
+/* Dashboard progress circle */
+
+.progress-circle {
+  width: 155px;
+  height: 155px;
+
+  margin: 20px auto;
+
+  border-radius: 50%;
+
+  background: conic-gradient(
+    var(--pink-medium) 0%,
+    var(--pink-light) 0%
+  );
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+}
+
+.progress-circle::before {
+  content: "";
+
+  position: absolute;
+
+  width: 125px;
+  height: 125px;
+
+  background: white;
+
+  border-radius: 50%;
+}
+
+.progress-circle strong,
+.progress-circle span {
+  position: relative;
+  z-index: 1;
+}
+
+.progress-circle strong {
+  font-size: 28px;
+  color: #704657;
+}
+
+.progress-circle span {
+  font-size: 15px;
+  color: #704657;
+}
+
+.progress-legend {
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Other dashboard components */
+
+.assessment-item {
+  padding: 15px;
+
+  background: var(--pink-bg);
+
+  border-radius: 10px;
+
+  margin-bottom: 12px;
+}
+
+.assessment-item span {
+  float: right;
+  color: var(--pink-dark);
+  font-size: 12px;
+}
+
+.subject-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 45px;
+
+  align-items: center;
+  gap: 12px;
+
+  margin: 18px 0;
+
+  font-size: 13px;
+}
+
+.progress-track {
+  height: 9px;
+
+  background: var(--pink-light);
+
+  border-radius: 20px;
+  overflow: hidden;
+
+  margin: 9px 0;
+}
+
+.progress-track div {
+  height: 100%;
+  background: var(--pink-medium);
+  border-radius: 20px;
+}
+
+.priorities li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.priorities li span {
+  float: right;
+  color: var(--pink-dark);
+  font-size: 12px;
+}
+
+.recommendation {
+  background: var(--pink-soft);
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quick-actions button {
+  text-align: left;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* =========================================
+   9. PLANNER PAGE
+========================================= */
+
+/* Overall syllabus progress */
+
+.progress-panel {
+  padding: var(--card-padding);
+  text-align: center;
+  margin-bottom: var(--section-gap);
+}
+
+.planner-statistics {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  width: 100%;
+
+  text-align: center;
+
+  gap: 15px;
+
+  margin-top: 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-item strong {
+  font-size: 25px;
+  font-weight: 700;
+  color: #704657;
+}
+
+.stat-item span {
+  font-size: 16px;
+  color: #704657;
+}
+
+/* Planner section spacing */
+
+.add-topic-panel,
+.syllabus-panel {
+  padding: var(--card-padding);
+  margin-bottom: var(--section-gap);
+  border-radius: var(--card-radius);
+}
+
+/* Planner section headings */
+
+.add-topic-panel h2,
+.syllabus-panel h2,
+.add-topic-panel h3,
+.syllabus-panel h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+/* Topic form */
+
+.topic-form {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 22px 25px;
+
+  margin-top: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  margin-bottom: 5px;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--input-radius);
+}
+
+/* Add topic button */
+
+.topic-form button {
+  justify-self: start;
+  align-self: end;
+  min-height: 44px;
+}
+
+/* Syllabus checklist */
+
+.topic-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  margin-top: 20px;
+}
+
+.subject-topic-group {
+  margin-bottom: 25px;
+  padding: 20px;
+
+  border-radius: 12px;
+
+  background: var(--pink-bg);
+}
+
+.subject-topic-group h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.subject-topic-group label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 10px;
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* =========================================
+   10. GENERATE STUDY PLAN
+========================================= */
+
+/* Main generation section */
+
+.generate-plan-panel {
+  background: white;
+
+  padding: var(--card-padding);
+
+  border-radius: var(--card-radius);
+
+  box-shadow: var(--card-shadow);
+
+  margin-bottom: var(--section-gap);
+}
+
+/* Section heading */
+
+.generate-plan-panel h2,
+.generate-plan-panel h3 {
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+
+/* Study plan form */
+
+.generate-plan-panel form,
+.study-plan-form {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 22px 25px;
+
+  align-items: end;
+}
+
+/* Labels */
+
+.generate-plan-panel label,
+.study-plan-form label {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  font-weight: 600;
+}
+
+/* Inputs */
+
+.generate-plan-panel input,
+.study-plan-form input {
+  width: 100%;
+  min-height: 46px;
+}
+
+/* Generate button */
+
+.generate-plan-panel button,
+.study-plan-form button {
+  min-height: 46px;
+  padding: 12px 22px;
+  justify-self: start;
+}
+
+/* =========================================
+   11. MY STUDY SESSIONS
+========================================= */
+
+.study-sessions-panel {
+  background: white;
+
+  padding: var(--card-padding);
+
+  border-radius: var(--card-radius);
+
+  box-shadow: var(--card-shadow);
+
+  margin-bottom: var(--section-gap);
+}
+
+.study-sessions-panel h2,
+.study-sessions-panel h3 {
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+
+/* Session list */
+
+.study-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Individual session cards */
+
+.study-session-card {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 20px;
+
+  background: var(--pink-bg);
+
+  border: 1px solid var(--border-color);
+
+  border-radius: 14px;
+
+  transition: 0.2s ease;
+}
+
+.study-session-card:hover {
+  border-color: var(--pink-medium);
+}
+
+/* Session information */
+
+.session-details {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.session-details h4 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.session-details p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Session status */
+
+.session-status {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.session-status.pending {
+  background: #FFF0D6;
+  color: #946B28;
+}
+
+.session-status.completed {
+  background: #E4F5E8;
+  color: #347A45;
+}
+
+.session-status.missed {
+  background: #FCE5E8;
+  color: #B34D60;
+}
+
+/* Session action buttons */
+
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.session-actions button {
+  min-height: 40px;
+  font-size: 12px;
+}
+
+/* =========================================
+   12. EMPTY STATES
+========================================= */
+
+.empty-state {
+  padding: 30px 20px;
+
+  text-align: center;
+
+  background: var(--pink-bg);
+
+  border: 1px dashed #EBCBD5;
+
+  border-radius: 12px;
+
+  color: var(--text-muted);
+
+  line-height: 1.7;
+}
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+  :root {
+    --page-padding: 22px;
+    --card-padding: 24px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topic-form {
+    grid-template-columns: 1fr;
+  }
+
+  .generate-plan-panel form,
+  .study-plan-form {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  :root {
+    --page-padding: 18px;
+    --card-padding: 20px;
+    --section-gap: 20px;
+  }
+
+  .planner-statistics {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 22px;
+  }
+
+  .study-session-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .session-actions {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .sidebar {
+    width: 76px;
+    min-width: 76px;
+  }
+
+  .sidebar-logo,
+  .sidebar-label {
+    display: none;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    padding: 11px 5px;
+  }
+
+  .main-content {
+    padding: 16px 12px;
+  }
+
+  .app-header h1 {
+    font-size: 17px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-banner {
+    padding: 18px;
+  }
+
+  .schedule-row {
+    grid-template-columns: 85px 1fr 20px;
+    font-size: 11px;
+  }
+
+  .study-session-card {
+    padding: 16px;
+  }
+
+  .session-actions button {
+    flex: 1;
+  }
+
+  .progress-circle {
+    width: 140px;
+    height: 140px;
+  }
+
+  .progress-circle::before {
+    width: 112px;
+    height: 112px;
+  }
+
+}
+
+/* =========================================
+   PLANNER PAGE HEADER
+========================================= */
+
+.planner-page-header {
+  margin-bottom: 24px;
+}
+
+.planner-page-header h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+  color: var(--text-primary);
+}
+
+.planner-page-header p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* =========================================
+   GENERATE STUDY PLAN FORM
+========================================= */
+
+.generate-plan-panel {
+  padding: 32px !important;
+  margin-bottom: 24px;
+}
+
+.study-plan-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 30px;
+  align-items: end;
+}
+
+.study-plan-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.study-plan-form .form-group label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.input-with-unit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.input-with-unit input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+}
+
+.input-with-unit span {
+  min-width: 65px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.generate-button-wrapper {
+  grid-column: 1 / -1;
+  margin-top: 5px;
+}
+
+.generate-plan-button {
+  min-height: 46px;
+  padding: 12px 25px;
+}
+
+/* =========================================
+   MY STUDY SESSIONS
+========================================= */
+
+.study-sessions-panel {
+  padding: 32px !important;
+  margin-bottom: 24px;
+}
+
+.study-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.study-session-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  padding: 24px;
+
+  background: var(--pink-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+
+  transition: border-color 0.2s ease;
+}
+
+.study-session-card:hover {
+  border-color: var(--pink-medium);
+}
+
+.session-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.session-details h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.session-subject {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.session-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.session-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.session-status {
+  padding: 7px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.session-status.pending {
+  background: #FFF0D6;
+  color: #946B28;
+}
+
+.session-status.completed {
+  background: #E4F5E8;
+  color: #347A45;
+}
+
+.session-status.missed {
+  background: #FCE5E8;
+  color: #B34D60;
+}
+
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.session-actions button {
+  min-height: 40px;
+  font-size: 13px;
+}
+
+.session-actions .missed-button {
+  background: #F2DCE2;
+  color: #925269;
+}
+
+.session-actions .missed-button:hover {
+  background: #EBC4D0;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.empty-state {
+  padding: 30px;
+  text-align: center;
+  background: var(--pink-bg);
+  border: 1px dashed #EBCBD5;
+  border-radius: 14px;
+  color: var(--text-muted);
+}
+
+.empty-state h3 {
+  color: var(--text-primary);
+  margin-top: 0;
+}
+
+.empty-state p {
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
+/* =========================================
+   ERROR AND SUCCESS MESSAGES
+========================================= */
+
+.error-message,
+.success-message {
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.error-message {
+  background: #FCE5E8;
+  color: #A33D52;
+}
+
+.success-message {
+  background: #E4F5E8;
+  color: #347A45;
+}
+
+/* =========================================
+   RESPONSIVE PLANNER
+========================================= */
+
+@media (max-width: 768px) {
+
+  .study-plan-form {
+    grid-template-columns: 1fr;
+  }
+
+  .generate-button-wrapper {
+    grid-column: auto;
+  }
+
+  .study-session-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .session-right {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .session-actions {
+    width: 100%;
+  }
+
+  .session-actions button {
+    flex: 1;
+  }
+
+  .planner-page-header h1 {
+    font-size: 26px;
+  }
+
+  .generate-plan-panel,
+  .study-sessions-panel {
+    padding: 22px !important;
+  }
+
+}
+
+/* =========================================
+   GENERATE BUTTON - CLICK FIX
+========================================= */
+
+.generate-button-wrapper {
+  position: relative;
+  z-index: 20;
+  display: block;
+  pointer-events: auto;
+}
+
+.generate-plan-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  z-index: 21;
+
+  pointer-events: auto !important;
+  cursor: pointer !important;
+
+  min-height: 48px;
+  padding: 12px 25px;
+
+  background: #D98FA5 !important;
+  color: #FFFFFF !important;
+
+  border: none;
+  border-radius: 10px;
+
+  opacity: 1 !important;
+}
+
+.generate-plan-button:hover {
+  background: #C87994 !important;
+}
+
+.generate-plan-button:disabled {
+  cursor: wait !important;
+  opacity: 0.7 !important;
+}
+
+/* WEEKLY PREFERRED STUDY TIME */
+
+.preferred-time-panel {
+  margin-bottom: 24px;
+}
+
+.preferred-time-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0;
+  border-radius: 12px;
+}
+
+.preferred-time-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: separate;
+  border-spacing: 4px;
+  text-align: center;
+}
+
+.preferred-time-table th {
+  padding: 10px 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: #593B49;
+}
+
+.preferred-time-table td {
+  padding: 3px;
+}
+
+.preferred-time-slot {
+  width: 32px;
+  height: 34px;
+  border: 1px solid #E5E5E5;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #000000;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+}
+
+.preferred-time-slot:hover {
+  background: #FFFFFF;
+  border-color: #999999;
+}
+
+.preferred-time-slot.selected {
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  color: #000000;
+}
+
+.preferred-time-panel > button {
+  margin-top: 12px;
+}
+
+/* =================================
+   POMODORO TIMER
+================================= */
+
+.pomodoro-panel {
+  text-align: center;
+  padding: 35px 30px;
+}
+
+.pomodoro-modes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 25px 0 35px;
+}
+
+.pomodoro-modes button {
+  border: none;
+  border-radius: 25px;
+  padding: 11px 22px;
+  background: #FCE8EE;
+  color: #92576C;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pomodoro-modes button.active {
+  background: #D98FA5;
+  color: white;
+}
+
+.pomodoro-circle-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+}
+
+.pomodoro-circle {
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: conic-gradient(
+    #D98FA5 var(--timer-progress),
+    #F8DCE5 var(--timer-progress)
+  );
+
+  transition: background 0.3s ease;
+}
+
+.pomodoro-circle-inner {
+  width: 255px;
+  height: 255px;
+  border-radius: 50%;
+  background: #FFFFFF;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pomodoro-time {
+  font-size: 62px;
+  font-weight: 700;
+  color: #593B49;
+  letter-spacing: 2px;
+}
+
+.pomodoro-mode-label {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #A76B80;
+}
+
+.pomodoro-label {
+  color: #92576C;
+  font-size: 16px;
+  margin: 20px 0;
+}
+
+.pomodoro-session-select {
+  max-width: 600px;
+  margin: 25px auto;
+  text-align: left;
+}
+
+.pomodoro-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 25px 0 10px;
+}
+
+.pomodoro-controls button {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pomodoro-reset,
+.pomodoro-skip {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #E9C3D0;
+  background: #FFF5F7;
+  color: #B8758D;
+  font-size: 23px;
+}
+
+.pomodoro-play {
+  width: 68px;
+  height: 68px;
+  border: 2px solid #D98FA5;
+  background: #FFFFFF;
+  color: #D98FA5;
+  font-size: 27px;
+}
+
+.pomodoro-controls button:hover {
+  background: #F8DCE5;
+  transform: scale(1.06);
+}
+
+.pomodoro-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .pomodoro-circle {
+    width: 240px;
+    height: 240px;
+  }
+
+  .pomodoro-circle-inner {
+    width: 210px;
+    height: 210px;
+  }
+
+  .pomodoro-time {
+    font-size: 48px;
+  }
+
+  .pomodoro-modes button {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+}
+
+.break-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin: 20px 0;
+  align-items: end;
+}
+
+.break-settings .form-group {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.break-settings .form-group input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 650px) {
+  .break-settings {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.pomodoro-panel .break-settings {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 24px;
+  width: 100%;
+  align-items: center;
+  margin: 25px 0;
+}
+
+.pomodoro-panel .break-settings .form-group {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.pomodoro-panel .break-settings input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 650px) {
+  .pomodoro-panel .break-settings {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 18px 14px;
+  border-top: 1px solid #F3DCE4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-bottom .sidebar-link {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-bottom .sidebar-link:hover {
+  background: #FFF0F4;
+  transform: translateX(3px);
+}
+
+.sidebar-bottom .sidebar-link.active {
+  background: #F8DCE6;
+  color: #BD6685;
+  font-weight: 700;
+}
+
+:root {
+  --accent-color: #D98FA5;
+  --accent-hover: #C87994;
+  --app-font-size: 15px;
+}
+
+/* =====================================================
+   INTELLIGENT ADAPTIVE STUDY PLANNER
+   CENTRALIZED EYE-COMFORTABLE THEME SYSTEM
+===================================================== */
+
+/* =====================================================
+   1. LIGHT THEME
+===================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Main surfaces */
+  --app-background: #FFF7F9;
+  --app-sidebar: #FCEEF2;
+  --app-card: #FFFFFF;
+  --app-card-secondary: #FFF1F5;
+  --app-input: #FFFBFC;
+
+  /* Grid and sub-boundaries */
+  --app-grid-background: #FFF1F5;
+  --app-grid-line: #EBD9E1;
+  --app-grid-hover: #F8E5EB;
+  --app-grid-selected: #EBC3D1;
+
+  /* Typography */
+  --app-text: #49323D;
+  --app-text-secondary: #745563;
+  --app-muted: #927985;
+
+  /* Borders */
+  --app-border: #EBD9E0;
+
+  /* Accent */
+  --app-accent: #C66F91;
+  --app-accent-hover: #AD587B;
+  --app-button-text: #FFFFFF;
+
+  /* Progress indicators */
+  --app-progress-track: #F0DDE4;
+  --app-progress-fill: #B95F83;
+  --app-progress-text: #49323D;
+
+  /* Shadows */
+  --app-shadow: 0 4px 18px rgba(110, 65, 83, 0.07);
+
+  /* Legacy variable compatibility */
+  --pink-bg: var(--app-background);
+  --pink-light: var(--app-card-secondary);
+  --pink-medium: var(--app-accent);
+  --pink-dark: var(--app-accent-hover);
+  --pink-soft: var(--app-card-secondary);
+
+  --text-primary: var(--app-text);
+  --text-secondary: var(--app-text-secondary);
+  --text-muted: var(--app-muted);
+
+  --white: var(--app-card);
+  --border-color: var(--app-border);
+  --card-shadow: var(--app-shadow);
+}
+
+
+/* =====================================================
+   2. DARK THEME
+===================================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Main surfaces */
+  --app-background: #211B20;
+  --app-sidebar: #292129;
+  --app-card: #302630;
+  --app-card-secondary: #382B35;
+  --app-input: #40313B;
+
+  /* Grid and sub-boundaries */
+  --app-grid-background: #292129;
+  --app-grid-line: #493944;
+  --app-grid-hover: #453441;
+  --app-grid-selected: #644253;
+
+  /* Typography */
+  --app-text: #F7EDF2;
+  --app-text-secondary: #D9C5CF;
+  --app-muted: #B49EAA;
+
+  /* Borders */
+  --app-border: #493944;
+
+  /* Accent */
+  --app-accent: #E5A0BA;
+  --app-accent-hover: #F0B6CA;
+  --app-button-text: #30212A;
+
+  /* Progress indicators */
+  --app-progress-track: #493541;
+  --app-progress-fill: #E5A0BA;
+  --app-progress-text: #F7EDF2;
+
+  /* Shadows */
+  --app-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
+
+  /* Legacy variable compatibility */
+  --pink-bg: var(--app-background);
+  --pink-light: var(--app-card-secondary);
+  --pink-medium: var(--app-accent);
+  --pink-dark: var(--app-accent-hover);
+  --pink-soft: var(--app-card-secondary);
+
+  --text-primary: var(--app-text);
+  --text-secondary: var(--app-text-secondary);
+  --text-muted: var(--app-muted);
+
+  --white: var(--app-card);
+  --border-color: var(--app-border);
+  --card-shadow: var(--app-shadow);
+}
+
+
+/* =====================================================
+   3. GLOBAL APPLICATION
+===================================================== */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--app-background);
+  color: var(--app-text);
+  font-size: var(--app-font-size, 15px);
+}
+
+[data-theme] {
+  color: var(--app-text);
+}
+
+[data-theme] .app-shell,
+[data-theme] .main-content {
+  background: var(--app-background);
+  color: var(--app-text);
+}
+
+
+/* =====================================================
+   4. SIDEBAR
+===================================================== */
+
+[data-theme] .sidebar {
+  background: var(--app-sidebar);
+  border-color: var(--app-border);
+}
+
+[data-theme] .sidebar-logo,
+[data-theme] .sidebar-link {
+  color: var(--app-text);
+}
+
+[data-theme] .sidebar-link:hover,
+[data-theme] .sidebar-link.active {
+  background: var(--app-card-secondary);
+  color: var(--app-accent-hover);
+}
+
+[data-theme] .sidebar-divider {
+  background: var(--app-border);
+}
+
+[data-theme] .sidebar-bottom {
+  border-color: var(--app-border);
+}
+
+[data-theme] .sidebar-toggle {
+  background: var(--app-card-secondary);
+  color: var(--app-text);
+}
+
+
+/* =====================================================
+   5. HEADER
+===================================================== */
+
+[data-theme] .app-header h1,
+[data-theme] .planner-page-header h1 {
+  color: var(--app-text);
+}
+
+[data-theme] .header-profile {
+  background: var(--app-card-secondary);
+  color: var(--app-text);
+}
+
+
+/* =====================================================
+   6. CARDS AND PANELS
+===================================================== */
+
+[data-theme] .panel,
+[data-theme] .stat-card,
+[data-theme] .add-topic-panel,
+[data-theme] .syllabus-panel,
+[data-theme] .progress-panel,
+[data-theme] .generate-plan-panel,
+[data-theme] .study-sessions-panel,
+[data-theme] .preferred-time-panel,
+[data-theme] .pomodoro-panel {
+  background: var(--app-card);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+[data-theme] main h1,
+[data-theme] main h2,
+[data-theme] main h3,
+[data-theme] main h4,
+[data-theme] main h5 {
+  color: var(--app-text);
+}
+
+[data-theme] main p,
+[data-theme] main label,
+[data-theme] main .muted {
+  color: var(--app-text-secondary);
+}
+
+
+/* =====================================================
+   7. INPUTS
+===================================================== */
+
+[data-theme] input:not([type="checkbox"]):not([type="radio"]),
+[data-theme] select,
+[data-theme] textarea {
+  background: var(--app-input);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+}
+
+[data-theme] input::placeholder,
+[data-theme] textarea::placeholder {
+  color: var(--app-muted);
+  opacity: 1;
+}
+
+[data-theme] option {
+  background: var(--app-card);
+  color: var(--app-text);
+}
+
+[data-theme] input:focus,
+[data-theme] select:focus,
+[data-theme] textarea:focus {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px var(--app-grid-hover);
+}
+
+[data-theme] input[type="checkbox"] {
+  accent-color: var(--app-accent);
+}
+
+
+/* =====================================================
+   8. BUTTONS
+===================================================== */
+
+[data-theme] button:not(.sidebar-link) {
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+[data-theme] .generate-plan-button,
+[data-theme] .save-settings-btn,
+[data-theme] .profile-edit-btn,
+[data-theme] .profile-save-btn {
+  background: var(--app-accent);
+  color: var(--app-button-text);
+}
+
+[data-theme] .generate-plan-button:hover,
+[data-theme] .save-settings-btn:hover,
+[data-theme] .profile-edit-btn:hover,
+[data-theme] .profile-save-btn:hover {
+  background: var(--app-accent-hover);
+}
+
+
+/* =====================================================
+   9. DASHBOARD
+===================================================== */
+
+[data-theme] .welcome-banner {
+  background: var(--app-card-secondary);
+  color: var(--app-text);
+}
+
+[data-theme] .date-card,
+[data-theme] .goal-card {
+  background: var(--app-card);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+}
+
+[data-theme] .assessment-item,
+[data-theme] .recommendation {
+  background: var(--app-card-secondary);
+  color: var(--app-text);
+}
+
+[data-theme] .assessment-item span,
+[data-theme] .priorities li span {
+  color: var(--app-accent);
+}
+
+/* Dashboard progress circle */
+
+[data-theme] .progress-circle {
+  background: conic-gradient(
+    var(--app-progress-fill) 0%,
+    var(--app-progress-track) 0%
+  );
+}
+
+[data-theme] .progress-circle::before {
+  background: var(--app-card);
+}
+
+[data-theme] .progress-circle strong,
+[data-theme] .progress-circle span {
+  color: var(--app-progress-text);
+}
+
+[data-theme] .progress-track {
+  background: var(--app-progress-track);
+}
+
+[data-theme] .progress-track div {
+  background: var(--app-progress-fill);
+}
+
+[data-theme] .stat-card strong {
+  color: var(--app-accent-hover);
+}
+
+[data-theme] .schedule-row,
+[data-theme] .priorities li {
+  border-color: var(--app-border);
+}
+
+
+/* =====================================================
+   10. SUBJECTS AND TASKS
+===================================================== */
+
+[data-theme] [class*="subject-card"],
+[data-theme] [class*="subject-item"],
+[data-theme] [class*="task-card"],
+[data-theme] [class*="task-item"],
+[data-theme] [class*="task-summary"] {
+  background: var(--app-card);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+[data-theme] [class*="subject"] h1,
+[data-theme] [class*="subject"] h2,
+[data-theme] [class*="subject"] h3,
+[data-theme] [class*="subject"] p,
+[data-theme] [class*="subject"] span,
+[data-theme] [class*="task"] h1,
+[data-theme] [class*="task"] h2,
+[data-theme] [class*="task"] h3,
+[data-theme] [class*="task"] p {
+  color: var(--app-text);
+}
+
+
+/* =====================================================
+   11. PLANNER AND STUDY SESSIONS
+===================================================== */
+
+[data-theme] .subject-topic-group,
+[data-theme] .study-session-card,
+[data-theme] .empty-state {
+  background: var(--app-card-secondary);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+}
+
+[data-theme] .subject-topic-group h3,
+[data-theme] .session-details h3,
+[data-theme] .empty-state h3 {
+  color: var(--app-text);
+}
+
+[data-theme] .session-details p,
+[data-theme] .session-meta,
+[data-theme] .empty-state p {
+  color: var(--app-text-secondary);
+}
+
+[data-theme] .study-session-card:hover {
+  border-color: var(--app-accent);
+}
+
+[data-theme] .empty-state {
+  border-style: dashed;
+}
+
+
+/* =====================================================
+   12. GRID AND SUB-BOUNDARY DESIGN
+===================================================== */
+
+/* Preferred study time grid */
+
+[data-theme] .preferred-time-wrapper {
+  background: var(--app-grid-background);
+  border: 1px solid var(--app-grid-line);
+}
+
+[data-theme] .preferred-time-table {
+  background: var(--app-grid-background);
+}
+
+[data-theme] .preferred-time-table th {
+  background: var(--app-grid-background);
+  color: var(--app-text);
+}
+
+[data-theme] .preferred-time-table td {
+  background: var(--app-grid-background);
+}
+
+[data-theme] .preferred-time-slot {
+  background: var(--app-grid-background);
+  color: var(--app-text);
+  border: 1px solid var(--app-grid-line);
+}
+
+[data-theme] .preferred-time-slot:hover {
+  background: var(--app-grid-hover);
+  border-color: var(--app-accent);
+}
+
+[data-theme] .preferred-time-slot.selected {
+  background: var(--app-grid-selected);
+  color: var(--app-text);
+  border: 1px solid var(--app-accent);
+}
+
+/* General tables and subdivisions */
+
+[data-theme] table {
+  color: var(--app-text);
+}
+
+[data-theme] th,
+[data-theme] td {
+  border-color: var(--app-grid-line);
+}
+
+[data-theme] tr {
+  border-color: var(--app-grid-line);
+}
+
+
+/* =====================================================
+   13. POMODORO TIMER
+===================================================== */
+
+[data-theme] .pomodoro-modes button {
+  background: var(--app-card-secondary);
+  color: var(--app-text);
+}
+
+[data-theme] .pomodoro-modes button.active {
+  background: var(--app-accent);
+  color: var(--app-button-text);
+}
+
+[data-theme] .pomodoro-circle {
+  background: conic-gradient(
+    var(--app-progress-fill) var(--timer-progress),
+    var(--app-progress-track) var(--timer-progress)
+  );
+}
+
+[data-theme] .pomodoro-circle-inner {
+  background: var(--app-card);
+}
+
+[data-theme] .pomodoro-time {
+  color: var(--app-text);
+}
+
+[data-theme] .pomodoro-mode-label,
+[data-theme] .pomodoro-label {
+  color: var(--app-text-secondary);
+}
+
+[data-theme] .pomodoro-play,
+[data-theme] .pomodoro-reset,
+[data-theme] .pomodoro-skip {
+  background: var(--app-card-secondary);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+
+/* =====================================================
+   14. PROFILE
+===================================================== */
+
+[data-theme] .profile-page {
+  background: var(--app-card);
+  color: var(--app-text);
+}
+
+[data-theme] .profile-header h1 {
+  color: var(--app-text);
+}
+
+[data-theme] .profile-header p {
+  color: var(--app-text-secondary);
+}
+
+[data-theme] .profile-card {
+  background: var(--app-card-secondary);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+}
+
+[data-theme] .profile-card h2,
+[data-theme] .profile-card h3,
+[data-theme] .profile-card p,
+[data-theme] .profile-card label,
+[data-theme] .profile-card span,
+[data-theme] .profile-card strong {
+  color: var(--app-text);
+}
+
+[data-theme] .profile-card input,
+[data-theme] .profile-card select {
+  background: var(--app-input);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+[data-theme] .profile-avatar {
+  background: var(--app-accent);
+  color: var(--app-button-text);
+}
+
+[data-theme] .profile-progress .progress-track {
+  background: var(--app-progress-track);
+}
+
+[data-theme] .profile-progress .progress-fill {
+  background: var(--app-progress-fill);
+}
+
+[data-theme] .profile-cancel-btn {
+  background: var(--app-card-secondary);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+}
+
+
+/* =====================================================
+   15. STATUS MESSAGES
+===================================================== */
+
+[data-theme] .error-message {
+  background: #FCE5E8;
+  color: #963D51;
+}
+
+[data-theme] .success-message {
+  background: #E4F5E8;
+  color: #28643A;
+}
+
+[data-theme] .session-status.pending {
+  background: #FFF0D6;
+  color: #76521D;
+}
+
+[data-theme] .session-status.completed {
+  background: #E4F5E8;
+  color: #28643A;
+}
+
+[data-theme] .session-status.missed {
+  background: #FCE5E8;
+  color: #963D51;
+}
+
+
+/* =====================================================
+   16. AUTHENTICATION
+   FOLLOW OPERATING SYSTEM APPEARANCE
+===================================================== */
+
+.auth-page {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: light) {
+  .auth-page {
+    background: #FFF7F9;
+    color: #49323D;
+  }
+
+  .auth-page input,
+  .auth-page select {
+    background: #FFFBFC;
+    color: #49323D;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-page {
+    background: #211B20;
+    color: #F7EDF2;
+  }
+
+  .auth-page input,
+  .auth-page select {
+    background: #40313B;
+    color: #F7EDF2;
+  }
+}
+
+
+/* =====================================================
+   17. TEXT SELECTION
+===================================================== */
+
+[data-theme] ::selection {
+  background: var(--app-accent);
+  color: var(--app-button-text);
+}
+
+
+/* =====================================================
+   18. ACCESSIBILITY
+===================================================== */
+
+[data-theme] button:focus-visible,
+[data-theme] a:focus-visible,
+[data-theme] input:focus-visible,
+[data-theme] select:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 3px;
+}
+
+[data-theme] .muted {
+  color: var(--app-muted);
+}
+
+/* SUBJECT CARD — SYSTEM DEFAULT DARK MODE */
+
+@media (prefers-color-scheme: dark) {
+
+  :root:not([data-theme]) .subject-card,
+  [data-theme="system"] .subject-card {
+    background: #382B35 !important;
+    color: #F7EDF2 !important;
+    border-color: #493944 !important;
+  }
+
+  :root:not([data-theme]) .subject-card h3,
+  :root:not([data-theme]) .subject-card p,
+  [data-theme="system"] .subject-card h3,
+  [data-theme="system"] .subject-card p {
+    color: #F7EDF2 !important;
+  }
+
+}
+
+/* =====================================================
+   AUTHENTICATION PAGES — THEME-AWARE DESIGN
+   Supports Light, Dark and System Default
+===================================================== */
+
+/* ---------------- LIGHT MODE ---------------- */
+
+:root[data-theme="light"] .auth-page {
+  background: #FFF7F9;
+  color: #49323D;
+}
+
+:root[data-theme="light"] .auth-card {
+  background: #FFFFFF;
+  color: #49323D;
+  border: 1px solid #EBD9E0;
+  box-shadow: 0 8px 30px rgba(110, 65, 83, 0.08);
+}
+
+:root[data-theme="light"] .auth-heading h1 {
+  color: #49323D !important;
+}
+
+:root[data-theme="light"] .auth-heading p {
+  color: #745563 !important;
+}
+
+:root[data-theme="light"] .auth-field label {
+  color: #49323D !important;
+}
+
+:root[data-theme="light"] .auth-field input {
+  background: #FFFBFC;
+  color: #49323D;
+  border: 1px solid #EBD9E0;
+}
+
+:root[data-theme="light"] .auth-field input::placeholder {
+  color: #927985;
+}
+
+:root[data-theme="light"] .remember-option,
+:root[data-theme="light"] .auth-footer {
+  color: #745563;
+}
+
+:root[data-theme="light"] .auth-link {
+  color: #C66F91;
+}
+
+:root[data-theme="light"] .auth-divider {
+  color: #745563;
+}
+
+
+/* ---------------- DARK MODE ---------------- */
+
+:root[data-theme="dark"] .auth-page {
+  background: #211B20;
+  color: #F7EDF2;
+}
+
+:root[data-theme="dark"] .auth-card {
+  background: #302630 !important;
+  color: #F7EDF2 !important;
+  border: 1px solid #493944;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .auth-heading h1 {
+  color: #F7EDF2 !important;
+}
+
+:root[data-theme="dark"] .auth-heading p {
+  color: #D9C5CF !important;
+}
+
+:root[data-theme="dark"] .auth-field label {
+  color: #F7EDF2 !important;
+}
+
+:root[data-theme="dark"] .auth-field input {
+  background: #40313B !important;
+  color: #FFFFFF !important;
+  border: 1px solid #594451 !important;
+}
+
+:root[data-theme="dark"] .auth-field input::placeholder {
+  color: #B49EAA !important;
+  opacity: 1;
+}
+
+:root[data-theme="dark"] .password-toggle {
+  color: #E5A0BA;
+}
+
+:root[data-theme="dark"] .remember-option {
+  color: #D9C5CF !important;
+}
+
+:root[data-theme="dark"] .auth-link {
+  color: #F0A9C2 !important;
+}
+
+:root[data-theme="dark"] .auth-footer {
+  color: #D9C5CF !important;
+}
+
+:root[data-theme="dark"] .auth-divider {
+  color: #D9C5CF !important;
+}
+
+:root[data-theme="dark"] .auth-submit {
+  background: #E5A0BA;
+  color: #30212A;
+}
+
+:root[data-theme="dark"] .auth-submit:hover {
+  background: #F0B6CA;
+}
+
+
+/* ---------------- GOOGLE SIGN-IN ---------------- */
+
+:root[data-theme="dark"] .google-signin-container {
+  color: #F7EDF2;
+}
+
+
+/* ---------------- INPUT FOCUS ---------------- */
+
+.auth-field input:focus {
+  outline: none;
+  border-color: #D98FA5 !important;
+  box-shadow: 0 0 0 3px rgba(217, 143, 165, 0.18);
+}
+
+
+/* ---------------- CHECKBOX ---------------- */
+
+.auth-page input[type="checkbox"] {
+  accent-color: #D98FA5;
+  cursor: pointer;
+}
+
+
+/* ---------------- TRANSITIONS ---------------- */
+
+.auth-page,
+.auth-card,
+.auth-heading h1,
+.auth-heading p,
+.auth-field label,
+.auth-field input,
+.auth-footer,
+.auth-divider {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* AUTH DIVIDER VISIBILITY */
+
+.auth-divider {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+  color: var(--app-text-secondary) !important;
+}
+
+.auth-divider span {
+  color: var(--app-text-secondary) !important;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 1 !important;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--app-border);
+}
+
+:root[data-theme="dark"] .auth-divider span {
+  color: #F7EDF2 !important;
+}
+
+:root[data-theme="light"] .auth-divider span {
+  color: #49323D !important;
+}
+
+/* GLOBAL APPLICATION FONT SCALING */
+
+.app-shell {
+  zoom: var(--app-font-scale, 1);
+}
+
+/* Authentication pages remain independent */
+
+.auth-page {
+  zoom: 1 !important;
+}
+
+/* FIX SIDEBAR HEIGHT DURING FONT SCALING */
+
+.app-shell .sidebar {
+  height: calc(100vh / var(--app-font-scale, 1));
+  min-height: calc(100vh / var(--app-font-scale, 1));
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+}
+
+/* ==========================================
+   GLOBAL DYNAMIC ACCENT COLOR
+========================================== */
+
+/* Primary buttons */
+.app-shell button:not(.sidebar-link) {
+  --button-accent: var(--app-accent, var(--pink-medium));
+}
+
+/* Main application buttons */
+.app-shell .generate-plan-button,
+.app-shell .save-settings-btn,
+.app-shell .profile-edit-btn,
+.app-shell .profile-save-btn {
+  background: var(--button-accent) !important;
+  color: var(--app-button-text) !important;
+}
+
+/* Button hover */
+.app-shell .generate-plan-button:hover,
+.app-shell .save-settings-btn:hover,
+.app-shell .profile-edit-btn:hover,
+.app-shell .profile-save-btn:hover {
+  background: var(--app-accent-hover) !important;
+}
+
+/* Active sidebar */
+.app-shell .sidebar-link.active {
+  color: var(--app-accent) !important;
+  border-color: var(--app-accent);
+}
+
+/* Sidebar hover */
+.app-shell .sidebar-link:hover {
+  color: var(--app-accent) !important;
+}
+
+/* Links */
+.app-shell a,
+.app-shell .auth-link {
+  color: var(--app-accent);
+}
+
+/* Progress indicators */
+.app-shell .progress-track div {
+  background: var(--app-progress-fill);
+}
+
+/* Checkboxes */
+.app-shell input[type="checkbox"] {
+  accent-color: var(--app-accent);
+}
+
+/* Focus outlines */
+.app-shell input:focus,
+.app-shell select:focus,
+.app-shell textarea:focus {
+  border-color: var(--app-accent);
+}
+
+/* Selected Pomodoro mode */
+.app-shell .pomodoro-modes button.active {
+  background: var(--app-accent);
+}
+
+/* Selected study time */
+.app-shell .preferred-time-slot.selected {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+}
+
+/* STUDY PREFERENCE SUMMARY */
+
+.study-preference-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 30px;
+  padding: 15px 18px;
+  margin: 18px 0 25px;
+  background: var(--app-card-secondary);
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+}
+
+.study-preference-summary p {
+  margin: 0;
+  color: var(--app-text-secondary);
+  font-size: inherit;
+}
+
+/* =====================================================
+   AI AGENT CHAT
+===================================================== */
+
+.agent-attach-row,
+.agent-examples,
+.agent-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.agent-file-input {
+  display: none;
+}
+
+.agent-doc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--app-border);
+  background: var(--app-card-secondary);
+  font-size: 13px;
+}
+
+.agent-doc-chip.active {
+  border-color: var(--app-accent);
+  box-shadow: inset 0 0 0 1px var(--app-accent);
+}
+
+.agent-doc-chip button {
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 0;
+  font: inherit;
+  color: var(--app-text-secondary);
+}
+
+.agent-doc-chip button.active {
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+.agent-doc-chip .agent-chip-remove {
+  color: var(--app-muted);
+}
+
+.agent-example,
+.agent-file-action {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--app-border);
+  background: var(--app-card-secondary);
+  color: var(--app-text-secondary);
+  font-size: 13px;
+}
+
+.agent-example:hover,
+.agent-file-action:hover {
+  background: var(--app-grid-hover);
+  color: var(--app-text);
+}
+
+.agent-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.agent-bubble {
+  align-self: flex-start;
+  max-width: 85%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--app-border);
+  background: var(--app-card-secondary);
+  color: var(--app-text);
+}
+
+.agent-bubble.user {
+  align-self: flex-end;
+  background: var(--app-accent);
+  border-color: transparent;
+  color: var(--app-button-text);
+}
+
+.agent-bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+
+.agent-markdown {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  --agent-code-keyword: #a32b64;
+  --agent-code-string: #236448;
+  --agent-code-number: #825221;
+  --agent-code-name: #49568f;
+}
+
+[data-theme="dark"] .agent-markdown {
+  --agent-code-keyword: #f3a7d1;
+  --agent-code-string: #a9deb8;
+  --agent-code-number: #f4cc99;
+  --agent-code-name: #bec6ff;
+}
+
+.agent-markdown > * + * {
+  margin-top: 0.65em;
+}
+
+.agent-markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin-bottom: 0.35em;
+  line-height: 1.3;
+  font-size: 1.05rem;
+}
+
+.agent-markdown :is(h1, h2) {
+  font-size: 1.17rem;
+}
+
+.agent-markdown p + p {
+  margin-top: 0.65em;
+}
+
+.agent-markdown :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+.agent-markdown a {
+  color: var(--app-text);
+  text-decoration: underline;
+  text-decoration-color: var(--app-accent);
+  text-underline-offset: 0.15em;
+}
+
+.agent-markdown :is(pre, .agent-table-scroll, .katex-display) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.agent-markdown :is(pre, :not(pre) > code) {
+  border-radius: 6px;
+  background: var(--app-card);
+}
+
+.agent-markdown pre {
+  padding: 0.7em 0.85em;
+}
+
+.agent-markdown :not(pre) > code {
+  padding: 0.12em 0.3em;
+}
+
+.agent-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.agent-markdown :is(th, td) {
+  padding: 0.35em 0.65em;
+  border: 1px solid var(--app-border);
+}
+
+.agent-markdown th {
+  background: var(--app-card);
+}
+
+.agent-markdown .hljs-comment {
+  color: var(--app-text-secondary);
+  font-style: italic;
+}
+
+.agent-markdown :is(.hljs-keyword, .hljs-selector-tag, .hljs-meta) {
+  color: var(--agent-code-keyword);
+}
+
+.agent-markdown :is(.hljs-string, .hljs-regexp, .hljs-addition) {
+  color: var(--agent-code-string);
+}
+
+.agent-markdown :is(.hljs-number, .hljs-literal, .hljs-deletion) {
+  color: var(--agent-code-number);
+}
+
+.agent-markdown :is(.hljs-title, .hljs-built_in, .hljs-attribute, .hljs-type) {
+  color: var(--agent-code-name);
+}
+
+.agent-bubble .agent-notice {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--app-muted);
+}
+
+.agent-bubble.user .agent-notice {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.agent-system,
+.agent-thinking {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--app-muted);
+}
+
+.agent-error {
+  margin-top: 12px;
+  color: #d14a63;
+}
+
+[data-theme="dark"] .agent-error {
+  color: #ff96ab;
+}
+
+.agent-plan {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--app-border);
+}
+
+.agent-plan strong {
+  font-size: 0.9rem;
+}
+
+.agent-plan-list {
+  margin: 8px 0;
+  padding-left: 18px;
+}
+
+.agent-plan-list li {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.agent-plan .agent-saved {
+  margin: 0;
+  font-size: 13px;
+  color: #3d8a61;
+}
+
+[data-theme="dark"] .agent-plan .agent-saved {
+  color: #86d3a6;
+}
+
+.agent-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.agent-input {
+  flex: 1;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--app-border);
+  background: var(--app-input);
+  color: var(--app-text);
+  font: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.agent-input:focus {
+  outline: none;
+  border-color: var(--app-accent);
+}
+
+.agent-input::placeholder {
+  color: var(--app-muted);
+}
+
+.agent-send {
+  height: 46px;
+  padding: 0 20px;
+}
+
+.agent-mic {
+  height: 46px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.agent-mic.listening {
+  border-color: #d14a63;
+  color: #d14a63;
+  animation: agent-mic-pulse 1.4s ease-in-out infinite;
+}
+
+[data-theme="dark"] .agent-mic.listening {
+  border-color: #ff96ab;
+  color: #ff96ab;
+}
+
+@keyframes agent-mic-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(209, 74, 99, 0.45);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(209, 74, 99, 0);
+  }
+}
+
+.agent-speak {
+  margin-top: 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--app-border);
+  background: transparent;
+  color: var(--app-text-secondary);
+  font-size: 12px;
+}
+
+.agent-speak:hover {
+  background: var(--app-grid-hover);
+  color: var(--app-text);
+}
+
+.agent-voice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--app-muted);
+}
+
+.agent-voice-row .agent-speak {
+  margin-top: 0;
+}
+
+.agent-voice-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.agent-voice-toggle input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--app-accent);
+}
+
+.agent-hint {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--app-muted);
+}
+/* =========================================
+   PRIORITY REPORT PAGE
+========================================= */
+
+.priority-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.priority-header h2 {
+  margin: 0 0 8px;
+}
+
+.priority-headline {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.priority-meta {
+  margin: 0;
+  font-size: 13px;
+}
+
+.priority-list {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.priority-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.priority-rank {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--pink-medium);
+}
+
+.priority-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.priority-title-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.priority-title-row h3 {
+  margin: 0 0 4px;
+}
+
+.priority-title-row p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.priority-tags {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.priority-band,
+.priority-score,
+.priority-mode {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.priority-band.critical {
+  color: #b32447;
+  background: rgba(195, 57, 91, 0.14);
+}
+
+.priority-band.high {
+  color: #9a6400;
+  background: rgba(214, 146, 26, 0.16);
+}
+
+.priority-band.medium {
+  color: #8a5b6e;
+  background: rgba(217, 143, 165, 0.22);
+}
+
+.priority-band.low {
+  color: var(--text-muted);
+  background: rgba(161, 125, 140, 0.16);
+}
+
+.priority-score {
+  color: var(--text-secondary);
+  background: var(--pink-soft);
+}
+
+.priority-mode {
+  color: #6b4a9e;
+  background: rgba(107, 74, 158, 0.14);
+}
+
+.priority-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+
+.priority-bar-row .progress-track {
+  flex: 1;
+}
+
+.priority-bar-row span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 42px;
+  text-align: right;
+}
+
+.priority-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.priority-reasons {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.priority-reasons li {
+  margin-bottom: 2px;
+}
+
+.priority-next {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.priority-subject-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.priority-subject-row:first-of-type {
+  border-top: none;
+}
+
+.priority-subject-row p {
+  margin: 2px 0 0;
+  font-size: 12px;
+}
+
+.priority-subject-row .priority-facts {
+  margin-bottom: 0;
+  justify-content: flex-end;
+}
+
+@media (max-width: 860px) {
+  .priority-subject-row {
+    grid-template-columns: 1fr;
+  }
+
+  .priority-subject-row .priority-facts {
+    justify-content: flex-start;
+  }
+}
+
+:root[data-theme="dark"] .priority-band.critical {
+  color: #ff9fb6;
+  background: rgba(224, 91, 122, 0.18);
+}
+
+:root[data-theme="dark"] .priority-band.high {
+  color: #f2c46b;
+  background: rgba(224, 166, 58, 0.18);
+}
+
+:root[data-theme="dark"] .priority-band.medium {
+  color: #e5a0ba;
+  background: rgba(229, 160, 186, 0.16);
+}
+
+:root[data-theme="dark"] .priority-mode {
+  color: #c4a9f5;
+  background: rgba(140, 106, 210, 0.22);
+}
+
+
+/* Planner and AI share the same compact timetable. */
+.timetable { min-width: 0; margin-block: 1rem; }
+.timetable-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; min-width: 0; }
+.timetable-toolbar { margin-bottom: 1rem; }
+.timetable-actions label { display: inline-flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.timetable-actions :is(input, select), .agent-voice-row :is(input, select) { min-width: 0; max-width: 100%; }
+.timetable-actions button[aria-pressed="true"] { outline: 2px solid var(--text-primary); outline-offset: 1px; }
+.timetable-day { padding: 0.65rem 0; border-top: 1px solid var(--app-border); }
+.timetable-day h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; }
+.timetable-day h3 span { font-weight: normal; }
+.timetable-rows { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.timetable-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, .7fr);
+  gap: 0.5rem;
+  padding: 0.7rem;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--app-border);
+  border-inline-start: 0.32rem solid var(--subject-color, #ad5275);
+  border-radius: 0.5rem;
+  background: var(--app-card-secondary);
+}
+.subject-color-1 { --subject-color: #8b56b4; }
+.subject-color-2 { --subject-color: #458184; }
+.subject-color-3 { --subject-color: #af6942; }
+.subject-color-4 { --subject-color: #5778b0; }
+.timetable-status { text-transform: capitalize; }
+.timetable-row > .timetable-actions { grid-column: 1 / -1; }
+.agent-conversations { margin-block: 0.75rem; }
+.agent-conversations select { max-width: min(46vw, 22rem); }
+.agent-voice-row { flex-wrap: wrap; }
+.agent-voice-row input:not([type="checkbox"]) { max-width: 8rem; }
+.agent-bubble { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .timetable-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .timetable-row > :first-child { grid-column: 1 / -1; }
+  .agent-composer { flex-wrap: wrap; }
+  .agent-composer textarea { min-width: 0; flex-basis: 100%; }
+}
+@media print {
+  body.printing-timetable { background: white; }
+  body.printing-timetable :not(.timetable-print, .timetable-print *, :has(.timetable-print)) { display: none !important; }
+  body.printing-timetable :has(.timetable-print) { overflow: visible; display: block; width: auto; max-width: none; padding: 0; margin: 0; }
+  body.printing-timetable .timetable-print { width: 100%; color: black; }
+  body.printing-timetable .timetable-print :is(.timetable-actions, button) { display: none; }
+  body.printing-timetable .timetable-print .timetable-row { background: white; break-inside: avoid; }
+}
+
+.study-activity { display: grid; gap: 0.65rem; min-width: 0; }
+.study-activity fieldset { min-width: 0; border: 1px solid var(--app-border); border-radius: 0.4rem; }
+.study-activity fieldset label { display: block; margin-block: 0.35rem; }
+
+.planner-quick-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+.planner-quick-links a { color: var(--text-primary); text-underline-offset: .2em; }
+.planner-page section[id] { scroll-margin-top: 5rem; }
+.study-availability { max-width: 100%; overflow-wrap: anywhere; }
+.study-availability strong { margin-inline-end: .35rem; }
+.agent-bubble.agent-wide-reply { width: 100%; max-width: min(100%, 62rem); box-sizing: border-box; }
+.study-activity fieldset { padding: .75rem 1rem; }
+.study-activity fieldset label { padding-block: .2rem; }
+.agent-file-action[aria-pressed="true"] { outline: 2px solid var(--text-primary); outline-offset: 1px; }

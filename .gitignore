@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.DS_Store
+# Additional database protection
+*.sqlite
+
+# User personal information
+**/user_data/
+**/personal_data/
+**/private_data/
+**/user_uploads/
+**/uploads/
+**/backups/
+
+# Logs and build files
+*.log
+build/
+venv_backup/
+backend/app/modules/health/
